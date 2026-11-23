@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Portfolio content (name, projects, skills, links) lives in `src/lib/portfolio.ts`; pages read from it so content edits stay in one file.
+- Every page renders inside `TerminalWindow` (in `__root.tsx`) and ends with `CommandLine`; typed commands resolve in `src/lib/commands.ts` (pure, unit-tested) so navigation logic stays testable.
+- Colours come only from Gruvbox tokens in `src/styles.css` (`gb-*` utilities); no raw colour classes in components.
